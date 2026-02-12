@@ -1,0 +1,50 @@
+{
+  "personal": {
+    "firstName": "",
+    "lastName": "",
+    "age": "",
+    "dob": "",
+    "gender": "",
+    "ethnicity": "",
+    "maritalStatus": ""
+  },
+  "location": {
+    "country": "",
+    "city": "",
+    "postcode": "",
+    "region": ""
+  },
+  "education": {
+    "level": "",
+    "institution": "",
+    "fieldOfStudy": ""
+  },
+  "employment": {
+    "status": "",
+    "industry": "",
+    "jobTitle": "",
+    "annualIncome": ""
+  },
+  "household": {
+    "size": "",
+    "children": "",
+    "childrenAges": "",
+    "housingType": ""
+  },
+  "tech": {
+    "devices": [],
+    "operatingSystem": "",
+    "browsers": [],
+    "socialMedia": []
+  },
+  "shopping": {
+    "onlineFrequency": "",
+    "preferredStores": []
+  },
+  "health": {
+    "generalHealth": "",
+    "exerciseFrequency": "",
+    "smoker": "",
+    "drinker": ""
+  }
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Bot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>Survey Bot</h1>
+    <div class="bot-controls">
+      <button id="startBtn" class="btn btn-go">Start Bot</button>
+      <button id="stopBtn" class="btn btn-stop" style="display:none">Stop Bot</button>
+      <label class="toggle">
+        <input type="checkbox" id="autoStartToggle">
+        <span class="slider"></span>
+        <span class="toggle-label">Auto-start</span>
+      </label>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="stats" class="stats"></div>
+    <div id="poStats" class="po-stats" style="display:none">
+      <span class="po-label">PrimeOpinion</span>
+      <span id="poCompleted">0</span> completed
+      <span class="po-sep">|</span>
+      <span id="poDQ">0</span> DQ
+      <span class="po-sep">|</span>
+      <span id="poAttempted">0</span> attempted
+    </div>
+  </div>
+
+  <div class="sections">
+    <!-- Personal -->
+    <details open>
+      <summary>Personal</summary>
+      <div class="fields">
+        <label>First Name <input type="text" data-field="personal.firstName"></label>
+        <label>Last Name <input type="text" data-field="personal.lastName"></label>
+        <label>Age <input type="number" data-field="personal.age"></label>
+        <label>Date of Birth <input type="date" data-field="personal.dob"></label>
+        <label>Gender
+          <select data-field="personal.gender">
+            <option value="">--Select--</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="non-binary">Non-binary</option>
+            <option value="prefer not to say">Prefer not to say</option>
+          </select>
+        </label>
+        <label>Ethnicity
+          <select data-field="personal.ethnicity">
+            <option value="">--Select--</option>
+            <option value="white">White / Caucasian</option>
+            <option value="black">Black / African American</option>
+            <option value="hispanic">Hispanic / Latino</option>
+            <option value="asian">Asian</option>
+            <option value="native american">Native American</option>
+            <option value="pacific islander">Pacific Islander</option>
+            <option value="middle eastern">Middle Eastern</option>
+            <option value="mixed">Mixed / Multiracial</option>
+            <option value="other">Other</option>
+            <option value="prefer not to say">Prefer not to say</option>
+          </select>
+        </label>
+        <label>Marital Status
+          <select data-field="personal.maritalStatus">
+            <option value="">--Select--</option>
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+            <option value="divorced">Divorced</option>
+            <option value="widowed">Widowed</option>
+            <option value="separated">Separated</option>
+            <option value="domestic partnership">Domestic Partnership</option>
+          </select>
+        </label>
+      </div>
+    </details>
+
+    <!-- Location -->
+    <details>
+      <summary>Location</summary>
+      <div class="fields">
+        <label>Country <input type="text" data-field="location.country"></label>
+        <label>City <input type="text" data-field="location.city"></label>
+        <label>Postcode / ZIP <input type="text" data-field="location.postcode"></label>
+        <label>State / Region <input type="text" data-field="location.region"></label>
+      </div>
+    </details>
+
+    <!-- Education -->
+    <details>
+      <summary>Education</summary>
+      <div class="fields">
+        <label>Level
+          <select data-field="education.level">
+            <option value="">--Select--</option>
+            <option value="less than high school">Less than high school</option>
+            <option value="high school">High school / GED</option>
+            <option value="some college">Some college</option>
+            <option value="associate">Associate degree</option>
+            <option value="bachelor">Bachelor's degree</option>
+            <option value="master">Master's degree</option>
+            <option value="doctorate">Doctorate / PhD</option>
+            <option value="professional">Professional degree (MD, JD)</option>
+          </select>
+        </label>
+        <label>Institution <input type="text" data-field="education.institution"></label>
+        <label>Field of Study <input type="text" data-field="education.fieldOfStudy"></label>
+      </div>
+    </details>
+
+    <!-- Employment -->
+    <details>
+      <summary>Employment</summary>
+      <div class="fields">
+        <label>Status
+          <select data-field="employment.status">
+            <option value="">--Select--</option>
+            <option value="employed full-time">Employed full-time</option>
+            <option value="employed part-time">Employed part-time</option>
+            <option value="self-employed">Self-employed</option>
+            <option value="unemployed">Unemployed</option>
+            <option value="student">Student</option>
+            <option value="retired">Retired</option>
+            <option value="homemaker">Homemaker</option>
+            <option value="disabled">Disabled / Unable to work</option>
+          </select>
+        </label>
+        <label>Industry <input type="text" data-field="employment.industry"></label>
+        <label>Job Title <input type="text" data-field="employment.jobTitle"></label>
+        <label>Annual Income
+          <select data-field="employment.annualIncome">
+            <option value="">--Select--</option>
+            <option value="under 15000">Under $15,000</option>
+            <option value="15000-24999">$15,000 - $24,999</option>
+            <option value="25000-34999">$25,000 - $34,999</option>
+            <option value="35000-49999">$35,000 - $49,999</option>
+            <option value="50000-74999">$50,000 - $74,999</option>
+            <option value="75000-99999">$75,000 - $99,999</option>
+            <option value="100000-149999">$100,000 - $149,999</option>
+            <option value="150000-199999">$150,000 - $199,999</option>
+            <option value="200000+">$200,000+</option>
+            <option value="prefer not to say">Prefer not to say</option>
+          </select>
+        </label>
+      </div>
+    </details>
+
+    <!-- Household -->
+    <details>
+      <summary>Household</summary>
+      <div class="fields">
+        <label>Household Size <input type="number" data-field="household.size" min="1" max="20"></label>
+        <label>Number of Children <input type="number" data-field="household.children" min="0" max="20"></label>
+        <label>Children Ages <input type="text" data-field="household.childrenAges" placeholder="e.g. 3, 7, 12"></label>
+        <label>Housing Type
+          <select data-field="household.housingType">
+            <option value="">--Select--</option>
+            <option value="own">Own</option>
+            <option value="rent">Rent</option>
+            <option value="live with family">Live with family</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+      </div>
+    </details>
+
+    <!-- Tech -->
+    <details>
+      <summary>Technology</summary>
+      <div class="fields">
+        <label>Devices <input type="text" data-field="tech.devices" placeholder="e.g. smartphone, laptop, tablet"></label>
+        <label>Operating System
+          <select data-field="tech.operatingSystem">
+            <option value="">--Select--</option>
+            <option value="windows">Windows</option>
+            <option value="macos">macOS</option>
+            <option value="linux">Linux</option>
+            <option value="chromeos">ChromeOS</option>
+          </select>
+        </label>
+        <label>Browsers <input type="text" data-field="tech.browsers" placeholder="e.g. Chrome, Firefox, Safari"></label>
+        <label>Social Media <input type="text" data-field="tech.socialMedia" placeholder="e.g. Facebook, Instagram, Twitter"></label>
+      </div>
+    </details>
+
+    <!-- Shopping -->
+    <details>
+      <summary>Shopping</summary>
+      <div class="fields">
+        <label>Online Shopping Frequency
+          <select data-field="shopping.onlineFrequency">
+            <option value="">--Select--</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="rarely">Rarely</option>
+            <option value="never">Never</option>
+          </select>
+        </label>
+        <label>Preferred Stores <input type="text" data-field="shopping.preferredStores" placeholder="e.g. Amazon, Walmart, Target"></label>
+      </div>
+    </details>
+
+    <!-- Health -->
+    <details>
+      <summary>Health</summary>
+      <div class="fields">
+        <label>General Health
+          <select data-field="health.generalHealth">
+            <option value="">--Select--</option>
+            <option value="excellent">Excellent</option>
+            <option value="very good">Very Good</option>
+            <option value="good">Good</option>
+            <option value="fair">Fair</option>
+            <option value="poor">Poor</option>
+          </select>
+        </label>
+        <label>Exercise Frequency
+          <select data-field="health.exerciseFrequency">
+            <option value="">--Select--</option>
+            <option value="daily">Daily</option>
+            <option value="several times a week">Several times a week</option>
+            <option value="once a week">Once a week</option>
+            <option value="rarely">Rarely</option>
+            <option value="never">Never</option>
+          </select>
+        </label>
+        <label>Smoker
+          <select data-field="health.smoker">
+            <option value="">--Select--</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="former">Former smoker</option>
+          </select>
+        </label>
+        <label>Drinker
+          <select data-field="health.drinker">
+            <option value="">--Select--</option>
+            <option value="no">No</option>
+            <option value="socially">Socially</option>
+            <option value="regularly">Regularly</option>
+            <option value="former">Former drinker</option>
+          </select>
+        </label>
+      </div>
+    </details>
+
+    <!-- AI Settings -->
+    <details>
+      <summary>AI Settings</summary>
+      <div class="fields">
+        <label class="toggle ai-toggle">
+          <input type="checkbox" id="aiEnabledToggle" checked>
+          <span class="slider"></span>
+          <span class="toggle-label">Use AI for answers</span>
+        </label>
+        <label>Claude API Key <span class="key-hint">(primary — best quality)</span>
+          <input type="password" id="claudeApiKey" placeholder="sk-ant-...">
+        </label>
+        <label>Groq API Key <span class="key-hint">(free fallback)</span>
+          <input type="password" id="groqApiKey" placeholder="gsk_...">
+        </label>
+        <label>Gemini API Key <span class="key-hint">(free fallback)</span>
+          <input type="password" id="geminiApiKey" placeholder="AIza...">
+        </label>
+        <div class="ai-usage" id="aiUsage">
+          <span class="ai-usage-label">Today:</span>
+          <span id="claudeUsage">Claude: 0</span>
+          <span class="po-sep">|</span>
+          <span id="groqUsage">Groq: 0/1000</span>
+          <span class="po-sep">|</span>
+          <span id="geminiUsage">Gemini: 0/250</span>
+        </div>
+        <button id="saveAIBtn" class="btn btn-success" style="align-self:flex-start">Save AI Keys</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="footer">
+    <button id="saveBtn" class="btn btn-success">Save Profile</button>
+    <button id="resetBtn" class="btn btn-danger">Reset</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Survey Bot",
+  "version": "1.0.0",
+  "description": "Automatically completes surveys using your profile data and smart random answers.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "*://app.primeopinion.com/*",
+    "*://api.anthropic.com/*",
+    "*://api.groq.com/*",
+    "*://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/detector.js",
+        "content/matcher.js",
+        "content/filler.js",
+        "content/ai-answerer.js",
+        "content/main.js",
+        "content/primeopinion.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["profile.json", "config.json", "config.local.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
